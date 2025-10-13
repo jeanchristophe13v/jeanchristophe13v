@@ -2,9 +2,9 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)"
-          srcset="https://pixel-profile.vercel.app/api/github-stats?username=jeanchristophe13v&theme=crt">
+          srcset="http://166.0.192.245:3000/api/github-stats?username=jeanchristophe13v">
   <source media="(prefers-color-scheme: dark)"
-          srcset="https://pixel-profile.vercel.app/api/github-stats?username=jeanchristophe13v&theme=crt">
+          srcset="(http://166.0.192.245:3000/api/github-stats?username=jeanchristophe13v)">
   <img alt="github stats"
-       src="https://pixel-profile.vercel.app/api/github-stats?username=jeanchristophe13v&theme=crt">
+       src="http://166.0.192.245:3000/api/github-stats?username=jeanchristophe13v">
 </picture>
