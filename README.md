@@ -21,3 +21,14 @@
   </a>
 </div>
 
+
+<picture>
+  <source media="(prefers-color-scheme: light)"
+          srcset="https://leun-pixel-profile.duckdns.org/api/github-stats?username=jeanchristophe13v&theme=crt&cache_bust=1">
+  <source media="(prefers-color-scheme: dark)"
+          srcset="https://leun-pixel-profile.duckdns.org/api/github-stats?username=jeanchristophe13v&theme=crt&cache_bust=1">
+  <img alt="github stats"
+       src="https://leun-pixel-profile.duckdns.org/api/github-stats?username=jeanchristophe13v&theme=crt&cache_bust=1">
+</picture>
+
+
