@@ -15,18 +15,18 @@
   <!-- GitHub Stats Card (自动切换主题) -->
   <a href="https://github.com/anuraghazra/github-readme-stats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=jeanchristophe13v&show_icons=true&theme=vue-dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=jeanchristophe13v&show_icons=true&theme=vue" />
-      <img alt="jeanchristophe13v's GitHub stats" src="https://github-readme-stats.vercel.app/api?username=jeanchristophe13v&show_icons=true&theme=vue" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=jeanchristophe13v&show_icons=true&theme=apprentice" />
+      <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=jeanchristophe13v&show_icons=true&theme=graywhite" />
+      <img alt="jeanchristophe13v's GitHub stats" src="https://github-readme-stats.vercel.app/api?username=jeanchristophe13v&show_icons=true&theme=graywhite" />
     </picture>
   </a>
   &nbsp;&nbsp;&nbsp; <!-- 可以用这个来在PC端增加一点间距，如果不需要可以删除 -->
   <!-- Top Langs Card (自动切换主题) -->
   <a href="https://github.com/anuraghazra/github-readme-stats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=jeanchristophe13v&layout=compact&theme=vue-dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=jeanchristophe13v&layout=compact&theme=vue" />
-      <img alt="jeanchristophe13v's Top Languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=jeanchristophe13v&layout=compact&theme=vue" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=jeanchristophe13v&layout=compact&theme=apprentice" />
+      <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=jeanchristophe13v&layout=compact&theme=graywhite" />
+      <img alt="jeanchristophe13v's Top Languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=jeanchristophe13v&layout=compact&theme=graywhite" />
     </picture>
   </a>
 </div>
