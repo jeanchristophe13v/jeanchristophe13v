@@ -23,13 +23,14 @@
 
 
 <picture>
-  <source media="(pre-fers-color-scheme: light)"
-          srcset="https://leun-pixel-profile.duckdns.org/api/github-stats?username=jeanchristophe13v&theme=crt&it_works=now">
+  <source media="(prefers-color-scheme: light)"
+          srcset="https://leun-pixel-profile.duckdns.org/api/github-stats?username=jeanchristophe13v&theme=crt&v=final">
   <source media="(prefers-color-scheme: dark)"
-          srcset="https://leun-pixel-profile.duckdns.org/api/github-stats?username=jeanchristophe13v&theme=crt&it_works=now">
+          srcset="https://leun-pixel-profile.duckdns.org/api/github-stats?username=jeanchristophe13v&theme=crt&v=final">
   <img alt="github stats"
-       src="https://leun-pixel-profile.duckdns.org/api/github-stats?username=jeanchristophe13v&theme=crt&it_works=now">
+       src="https://leun-pixel-profile.duckdns.org/api/github-stats?username=jeanchristophe13v&theme=crt&v=final">
 </picture>
+
 
 
 
