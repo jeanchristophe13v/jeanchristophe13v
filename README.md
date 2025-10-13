@@ -15,8 +15,8 @@
   <a href="https://github.com/anuraghazra/github-readme-stats">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=jeanchristophe13v&show_icons=true&theme=apprentice&hide_border=true" />
-      <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=jeanchristophe13v&show_icons=true&theme=graywhite&hide_border=true" />
-      <img alt="jeanchristophe13v's GitHub stats" src="https://github-readme-stats.vercel.app/api?username=jeanchristophe13v&show_icons=true&theme=graywhite&hide_border=true" />
+      <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=jeanchristophe13v&show_icons=true&theme=graywhite" />
+      <img alt="jeanchristophe13v's GitHub stats" src="https://github-readme-stats.vercel.app/api?username=jeanchristophe13v&show_icons=true&theme=graywhite" />
     </picture>
   </a>
 </div>
