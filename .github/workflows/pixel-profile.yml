@@ -2,43 +2,114 @@
 name: Generate Pixel Profile Cards
 
 on:
-  # 每天自动更新一次
+  workflow_dispatch:
+
   schedule:
     - cron: "0 0 * * *"
 
-  # 支持手动更新
-  workflow_dispatch:
-
-  # main 分支有更新时自动生成
   push:
     branches:
       - main
 
+permissions:
+  contents: write
+
 jobs:
   generate:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    timeout-minutes: 5
+    timeout-minutes: 20
 
     steps:
-      # 生成统计图片
-      - name: Generate GitHub Stats
-        uses: LuciNyan/pixel-profile/action@main
+      # 1. 获取自己的 README 仓库
+      - name: Checkout profile repository
+        uses: actions/checkout@v7
+
+      # 2. 下载 pixel-profile 官方源码
+      - name: Download pixel-profile source
+        run: git clone --depth 1 https://github.com/LuciNyan/pixel-profile.git pixel-profile
+
+      # 3. 配置 Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
         with:
-          # 浅色模式：普通像素统计图
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Install pnpm
+        run: npm install -g pnpm@9.7.0
+
+      # 4. 安装依赖
+      - name: Install dependencies
+        working-directory: pixel-profile
+        run: pnpm install --no-frozen-lockfile
+
+      # 5. 修复 GitHub GraphQL 查询
+      - name: Patch stargazer query
+        working-directory: pixel-profile
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          file = Path("packages/pixel-profile/src/fetchers/stats-fetcher.ts")
+          text = file.read_text()
+
+          replacements = [
+              (
+                  "      stargazers {\n        totalCount\n      }",
+                  "      stargazerCount"
+              ),
+              (
+                  "(node: { stargazers: { totalCount: number } }) => node.stargazers.totalCount !== 0",
+                  "(node: { stargazerCount: number }) => node.stargazerCount !== 0"
+              ),
+              (
+                  "(curr: { stargazers: { totalCount: number } }) => {\n      return prev + curr.stargazers.totalCount\n    }",
+                  "(curr: { stargazerCount: number }) => {\n      return prev + curr.stargazerCount\n    }"
+              )
+          ]
+
+          for old, new in replacements:
+              if old not in text:
+                  raise SystemExit("Patch target not found. Please check upstream source.")
+              text = text.replace(old, new, 1)
+
+          file.write_text(text)
+
+          # 更新 Action 运行时声明
+          action_file = Path("action/action.yml")
+          action_text = action_file.read_text()
+          action_file.write_text(
+              action_text.replace("using: node20", "using: node24")
+          )
+
+          print("GraphQL stargazerCount patch applied successfully!")
+          PY
+
+      # 6. 重新构建修复后的 Action
+      - name: Build patched action
+        working-directory: pixel-profile
+        run: |
+          pnpm --filter pixel-profile build
+          pnpm --filter pixel-profile-utils build
+          pnpm --filter pixel-profile-github-action build:local
+
+      # 7. 生成图片
+      - name: Generate GitHub Stats
+        uses: ./pixel-profile/action
+        with:
+          github_token: ${{ github.token }}
+
           outputs: |
-            dist/github-stats-light?username=jeanchristophe13v&background=%23FFFFFF&color=%23363636
+            dist/github-stats-light.png?username=jeanchristophe13v&background=%23FFFFFF&color=%23363636
 
-          # 深色模式：真正的 CRT 复古显示器
           crt_outputs: |
-            dist/github-stats-crt?username=jeanchristophe13v&include_all_commits=true
+            dist/github-stats-crt.png?username=jeanchristophe13v&include_all_commits=true
 
-      # 上传图片到 output 分支
+      # 8. 发布到 output 分支
       - name: Publish Images
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
           build_dir: dist
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
