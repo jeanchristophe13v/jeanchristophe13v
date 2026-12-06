@@ -44,46 +44,57 @@ jobs:
         run: pnpm install --no-frozen-lockfile
 
       # 5. 修复 GitHub GraphQL 查询
+      
       - name: Patch stargazer query
         working-directory: pixel-profile
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import re
 
-          file = Path("packages/pixel-profile/src/fetchers/stats-fetcher.ts")
-          text = file.read_text()
+          source = Path("packages/pixel-profile/src/fetchers/stats-fetcher.ts")
 
-          replacements = [
-              (
-                  "      stargazers {\n        totalCount\n      }",
-                  "      stargazerCount"
-              ),
-              (
-                  "(node: { stargazers: { totalCount: number } }) => node.stargazers.totalCount !== 0",
-                  "(node: { stargazerCount: number }) => node.stargazerCount !== 0"
-              ),
-              (
-                  "(curr: { stargazers: { totalCount: number } }) => {\n      return prev + curr.stargazers.totalCount\n    }",
-                  "(curr: { stargazerCount: number }) => {\n      return prev + curr.stargazerCount\n    }"
-              )
-          ]
+          if not source.exists():
+              raise SystemExit(f"Source file not found: {source}")
 
-          for old, new in replacements:
-              if old not in text:
-                  raise SystemExit("Patch target not found. Please check upstream source.")
-              text = text.replace(old, new, 1)
+          text = source.read_text()
 
-          file.write_text(text)
-
-          # 更新 Action 运行时声明
-          action_file = Path("action/action.yml")
-          action_text = action_file.read_text()
-          action_file.write_text(
-              action_text.replace("using: node20", "using: node24")
+          # 1. 修改 GraphQL 查询
+          text, query_count = re.subn(
+              r"stargazers\s*\{\s*totalCount\s*\}",
+              "stargazerCount",
+              text,
+              count=1
           )
 
-          print("GraphQL stargazerCount patch applied successfully!")
+          # 2. 修改 Star 数量过滤
+          text, filter_count = re.subn(
+              r"\(node:\s*\{\s*stargazers:\s*\{\s*totalCount:\s*number\s*\}\s*\}\)\s*=>\s*node\.stargazers\.totalCount",
+              "(node: { stargazerCount: number }) => node.stargazerCount",
+              text,
+              count=1
+          )
+
+          # 3. 修改 Star 总数计算
+          text, reduce_count = re.subn(
+              r"curr:\s*\{\s*stargazers:\s*\{\s*totalCount:\s*number\s*\}\s*\}\s*\)\s*=>\s*\{\s*return\s+prev\s*\+\s*curr\.stargazers\.totalCount\s*\}",
+              "curr: { stargazerCount: number }) => {\n      return prev + curr.stargazerCount\n    }",
+              text,
+              count=1
+          )
+
+          print(f"GraphQL query patched: {query_count}")
+          print(f"Filter patched: {filter_count}")
+          print(f"Reducer patched: {reduce_count}")
+
+          if (query_count, filter_count, reduce_count) != (1, 1, 1):
+              raise SystemExit("Patch failed: unexpected source format.")
+
+          source.write_text(text)
+
+          print("All patches applied successfully!")
           PY
+
 
       # 6. 重新构建修复后的 Action
       - name: Build patched action
