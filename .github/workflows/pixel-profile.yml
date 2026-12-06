@@ -97,12 +97,25 @@ jobs:
 
 
       # 6. 重新构建修复后的 Action
+      
       - name: Build patched action
         working-directory: pixel-profile
         run: |
+          # 1. 构建核心统计包
           pnpm --filter pixel-profile build
+
+          # 2. 构建工具包
           pnpm --filter pixel-profile-utils build
+
+          # 3. 构建之前遗漏的 Server 包
+          pnpm --filter pixel-profile-server build
+
+          # 4. 确认类型声明已经生成
+          test -f packages/pixel-profile-server/dist/index.d.ts
+
+          # 5. 最后构建 GitHub Action
           pnpm --filter pixel-profile-github-action build:local
+
 
       # 7. 生成图片
       - name: Generate GitHub Stats
