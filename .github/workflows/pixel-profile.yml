@@ -1,0 +1,44 @@
+
+name: Generate Pixel Profile Cards
+
+on:
+  # 每天自动更新一次
+  schedule:
+    - cron: "0 0 * * *"
+
+  # 支持手动更新
+  workflow_dispatch:
+
+  # main 分支有更新时自动生成
+  push:
+    branches:
+      - main
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 5
+
+    steps:
+      # 生成统计图片
+      - name: Generate GitHub Stats
+        uses: LuciNyan/pixel-profile/action@main
+        with:
+          # 浅色模式：普通像素统计图
+          outputs: |
+            dist/github-stats-light?username=jeanchristophe13v&background=%23FFFFFF&color=%23363636
+
+          # 深色模式：真正的 CRT 复古显示器
+          crt_outputs: |
+            dist/github-stats-crt?username=jeanchristophe13v&include_all_commits=true
+
+      # 上传图片到 output 分支
+      - name: Publish Images
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
