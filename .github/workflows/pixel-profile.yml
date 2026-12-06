@@ -125,7 +125,7 @@ jobs:
 
           # 旧版 CRT 是普通像素卡的曲面扫描线效果，不是 crt_outputs 的显示器外框。
           outputs: |
-            dist/github-stats-light.png?username=jeanchristophe13v&background=%23FFFFFF&color=%23363636
+            dist/github-stats-monochrome.png?username=jeanchristophe13v&background=%23FFFFFF&color=%23363636
             dist/github-stats-crt.png?username=jeanchristophe13v&background=%23FFFFFF&color=%23363636&screen_effect=true
 
       # 8. 发布到 output 分支
