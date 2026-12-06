@@ -1,15 +1,7 @@
 <h2 align="center">Hi, this is Leun.</h2>
 
-<picture decoding="async" loading="lazy">
-  <source
-    media="(prefers-color-scheme: light)"
-    srcset="https://raw.githubusercontent.com/jeanchristophe13v/jeanchristophe13v/output/github-stats-light.png">
+[![GitHub stats][light]][light]
+[![GitHub stats (CRT)][dark]][dark]
 
-  <source
-    media="(prefers-color-scheme: dark)"
-    srcset="https://raw.githubusercontent.com/jeanchristophe13v/jeanchristophe13v/output/github-stats-crt.png">
-
-  <img
-    alt="github stats"
-    src="https://raw.githubusercontent.com/jeanchristophe13v/jeanchristophe13v/output/github-stats-light.png">
-</picture>
+[light]: https://raw.githubusercontent.com/jeanchristophe13v/jeanchristophe13v/output/github-stats-light.png#gh-light-mode-only
+[dark]: https://raw.githubusercontent.com/jeanchristophe13v/jeanchristophe13v/output/github-stats-crt.png#gh-dark-mode-only
