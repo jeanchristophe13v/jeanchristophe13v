@@ -127,7 +127,7 @@ jobs:
             dist/github-stats-light.png?username=jeanchristophe13v&background=%23FFFFFF&color=%23363636
 
           crt_outputs: |
-            dist/github-stats-crt.png?username=jeanchristophe13v&include_all_commits=true
+            dist/github-stats-crt.png?username=jeanchristophe13v&theme=crt&include_all_commits=true
 
       # 8. 发布到 output 分支
       - name: Publish Images
