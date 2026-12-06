@@ -124,7 +124,7 @@ jobs:
           github_token: ${{ github.token }}
 
           outputs: |
-            dist/github-stats-light.png?username=jeanchristophe13v&background=%23FFFFFF&color=%23363636
+            dist/github-stats-light.png?username=jeanchristophe13v&theme=summer
 
           crt_outputs: |
             dist/github-stats-crt.png?username=jeanchristophe13v&theme=crt&include_all_commits=true
